@@ -18,11 +18,12 @@
             width: 80%;
             display: none;
         }
-        pre {
-            background: #020617;
-            padding: 15px;
-            text-align: left;
-            overflow-x: auto;
+        iframe {
+            width: 100%;
+            height: 420px;
+            border: none;
+            border-radius: 10px;
+            background: white;
         }
         button {
             padding: 10px 20px;
@@ -62,11 +63,13 @@
 <!-- INSTRUCTIONS -->
 <div id="instructions" class="box">
     <h2>Instructions</h2>
-    <p>• Each level contains a Python bug.<br>
-       • Open the code link.<br>
+    <p>
+       • Each level contains a Python bug.<br>
+       • Run the code below.<br>
        • Identify the mistake.<br>
        • Compare with correct output.<br>
-       • Total Time: 10 Minutes.</p>
+       • Total Time: 10 Minutes.
+    </p>
     <button onclick="startGame()">Start Game</button>
 </div>
 
@@ -76,21 +79,7 @@
     <p><b>Question:</b> Count failed students. Marks below 40 are fail.</p>
     <p class="bug"><b>Bug Type:</b> Logical condition mistake.</p>
 
-    <pre>
-def count_failed(marks):
-    failed = 0
-    for m in marks:
-        if m <= 40:   # BUG
-            failed += 1
-    return failed
-
-scores = [35, 40, 55, 60, 20]
-print(count_failed(scores))
-    </pre>
-
-    <p>👉 Open Code:  
-    <a href="https://onecompiler.com/python/44e43e2gb" target="_blank">
-    Click Here</a></p>
+    <iframe src="https://onecompiler.com/embed/python/44e43e2gb"></iframe>
 
     <p class="output">Correct Output: 2</p>
 
@@ -103,21 +92,7 @@ print(count_failed(scores))
     <p><b>Question:</b> Find minimum value from positive numbers.</p>
     <p class="bug"><b>Bug Type:</b> Wrong initialization.</p>
 
-    <pre>
-def find_min(nums):
-    minimum = 0   # BUG
-    for n in nums:
-        if n < minimum:
-            minimum = n
-    return minimum
-
-values = [5, 8, 12, 20]
-print(find_min(values))
-    </pre>
-
-    <p>👉 Open Code:  
-    <a href="https://onecompiler.com/python/44e446ucu" target="_blank">
-    Click Here</a></p>
+    <iframe src="https://onecompiler.com/embed/python/44e446ucu"></iframe>
 
     <p class="output">Correct Output: 5</p>
 
@@ -130,19 +105,7 @@ print(find_min(values))
     <p><b>Question:</b> Calculate percentage of marks.</p>
     <p class="bug"><b>Bug Type:</b> Operator precision loss.</p>
 
-    <pre>
-def calculate_percentage(total, obtained):
-    if total == 0:
-        return 0
-    percentage = (obtained * 100) // total   # BUG
-    return percentage
-
-print(calculate_percentage(600, 455))
-    </pre>
-
-    <p>👉 Open Code:  
-    <a href="https://onecompiler.com/python/44e449vyu" target="_blank">
-    Click Here</a></p>
+    <iframe src="https://onecompiler.com/embed/python/44e449vyu"></iframe>
 
     <p class="output">Correct Output: 75.83</p>
 
@@ -154,7 +117,7 @@ let totalTime = 600;
 let timerInterval;
 
 function startTimer() {
-    timerInterval = setInterval(function() {
+    timerInterval = setInterval(function () {
         let minutes = Math.floor(totalTime / 60);
         let seconds = totalTime % 60;
         document.getElementById("timer").innerHTML =
